@@ -1,6 +1,6 @@
 # Supertypes: `struct`, `enum`, and `object`
 
-**Status**: In development, behind the `AlloyExperimentalSupertypes` flag
+**Status**: Implemented
 
 Proposed by rniraclefire in issue #9, as "Faux supertypes".
 
@@ -115,13 +115,6 @@ export type Enum = { read is: (value: any) -> boolean }
 `struct<T>` lowers to `__alloy.Struct<T>`, `struct` to
 `__alloy.Struct<any>`, and `enum` to `__alloy.Enum`, on the line the
 source wrote them.
-
-### Errors
-
-With the flag off, a test reports: `` `is struct` is not final; set
-`AlloyExperimentalSupertypes = true` under `[fflags]` in alloy.toml to
-use it ``. A type stays as written, and Luau reports a type it does not
-know.
 
 ### The language server
 

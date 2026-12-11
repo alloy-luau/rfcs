@@ -1,6 +1,6 @@
 # `|>`: pipe operator
 
-**Status**: In development, behind the `AlloyExperimentalPipeOperator` flag
+**Status**: Implemented
 
 ## Summary
 
@@ -185,9 +185,6 @@ collide with names in user code.
 - `x |>` with nothing after it: `expected an expression after |>`.
 - `x |> function() _ = 1 end`: `_ is the piped value and cannot be
   assigned`, reported on `_`.
-- A `|>` with the flag off: `` `|>` is not final; set
-  `AlloyExperimentalPipeOperator = true` under `[fflags]` in alloy.toml
-  to use it ``, reported on the `|>`.
 
 Type errors inside a stage come from Luau and are reported on the
 emitted local. Because that local is on the stage's line, the error maps

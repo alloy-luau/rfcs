@@ -1,6 +1,6 @@
 # `$each`: the items of an enum
 
-**Status**: In development, behind the `AlloyExperimentalEnumEach` flag
+**Status**: Implemented
 
 Proposed by rniraclefire in issue #8.
 
@@ -80,9 +80,6 @@ nothing more than today.
 
 - An argument that is no enum: `` `$each` takes the name of an enum;
   `print` is not one this file declares or imports ``.
-- With the flag off: `` `$each` is not final; set
-  `AlloyExperimentalEnumEach = true` under `[fflags]` in alloy.toml to
-  use it ``.
 
 ### The language server
 
