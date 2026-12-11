@@ -1,10 +1,9 @@
 # Conditional attribute contracts
 
-**Status**: Noted for later
+**Status**: In development, behind the `AlloyExperimentalConditionalContractsSyntax` and `AlloyExperimentalConditionalContractsAnalysis` flags
 
-The contract feature ships without this. The user asked for it on
-2026-09-15 while writing a provider attribute, and this file holds the
-idea so the next design pass starts from it.
+The contract feature shipped without this. The user asked for it on
+2026-09-15 while writing a provider attribute.
 
 ## Summary
 

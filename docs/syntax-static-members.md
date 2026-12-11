@@ -1,6 +1,10 @@
 # Statics: the `static` keyword for members of a type
 
-**Status**: Noted for later
+**Status**: In development, behind the `AlloyExperimentalStaticMembersSyntax` and `AlloyExperimentalStaticMembersAnalysis` flags
+
+Revised on 2026-12-11, while the feature was built: a function named
+`new` with no `self` is a static with or without the word. Each other
+function with no `self` takes the word.
 
 ## Summary
 
@@ -105,7 +109,9 @@ print(Wallet.made, Wallet.MAX)
   function`'s parameter list or body is an error that names the
   method form. `private static function` is private to the impls.
   `async static function` is the async form. The constructor
-  convention `new` is a static like any other and takes the word.
+  convention `new` is the one exception: with no `self` it is a
+  static with or without the word, and `static function new` is valid
+  too.
 - `static` on a field goes in a `struct` body only. An `enum`, an
   `interface`, and a `type` take no `static` field: an enum's
   constants are its variants, and the rest declare shapes, not
@@ -177,8 +183,8 @@ A `static function` in an `impl` is a static of the type; a
 the parameter list, and reports the two ways they can disagree:
 
 ```
-error(3.6): StructError: `new` takes no `self`; a function of the type
-is written `static function new`
+error(3.6): StructError: `create` takes no `self`; a function of the
+type is written `static function create`
 error(3.6): StructError: `static function balance` takes `self`; a
 method is written `function balance(self)`
 ```
@@ -240,9 +246,9 @@ follows for a static function:
 - `const MAX = 1000` in a struct body: `` a constant of the type is
   written `static const MAX = 1000` `` (today a syntax error with no
   guidance).
-- A no-`self` function without the word: `` `new` takes no `self`; a
-  function of the type is written `static function new` `` (quickfix
-  `Add \`static\``).
+- A no-`self` function without the word, under any name but `new`:
+  `` `create` takes no `self`; a function of the type is written
+  `static function create` `` (quickfix `Add \`static\``).
 - `self` in a `static function`: `` `static function balance` takes
   `self`; a method is written `function balance(self)` ``.
 - `static function` in a trait: `` a trait declares methods; a static
@@ -293,9 +299,9 @@ by moving the line into the body.
   user's own read, on the day of the decision: the word belongs in
   front of the function too, and a function with no `self` and no
   word is an error.
-- Exempt `new` from the word, since every struct has one. One
-  exception to a one-word rule is the kind of thing a reader has to
-  learn; `static function new` reads fine and the fix writes it.
+- Take the word on `new` too. The first text of this RFC did, so the
+  rule had no exception. Every struct has a `new`, and the word there
+  tells the reader nothing, so the revision of 2026-12-11 exempts it.
 - A `class` keyword with `static` inside it. Upstream Luau's class RFCs
   (240, 242, 247) may bring one; Alloy's `struct` plus `impl` is the
   shape now, and a static field on a struct maps onto a class static
