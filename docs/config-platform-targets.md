@@ -1,7 +1,8 @@
 # Platform targets: `[target] platform`
 
-**Status**: In development. The `[target]` table and the editor's
-completion rule land first, in alloy-luau/alloy#139.
+**Status**: In development. alloy-luau/alloy#147 builds this text on the
+`upstream` branch of the compiler. A project opts in with `[target]
+platform`, so the feature has no flag.
 
 ## Summary
 
