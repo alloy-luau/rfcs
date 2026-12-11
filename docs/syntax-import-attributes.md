@@ -1,5 +1,7 @@
 # Import attributes: `with { type = "text" }`
 
+**Status**: In development, behind the `AlloyExperimentalImportAttributesSyntax` and `AlloyExperimentalImportAttributesAnalysis` flags
+
 ## Summary
 
 An import can name how to read its file: `import readme from
